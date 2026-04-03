@@ -48,3 +48,4 @@ npm start
 - `src/context/FileSystemContext.tsx` — provider and hooks
 - `src/lib/fs/*` — types, tree helpers, and reducer
 - `src/components/fs/*` — UI: explorer shell, tree, breadcrumbs, listing, editor, name dialog
+# Bosta-File-System-Task
