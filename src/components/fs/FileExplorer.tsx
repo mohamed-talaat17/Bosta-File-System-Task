@@ -24,7 +24,8 @@ function resolveDialog(dialog: DialogState, nodes: NodesMap): DialogState {
 }
 
 export function FileExplorer() {
-  const { state, createFile, createDirectory, rename, remove } = useFileSystem();
+  const { state, createFile, createDirectory, rename, remove } =
+    useFileSystem();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dialog, setDialog] = useState<DialogState>({ kind: "closed" });
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -112,7 +113,15 @@ export function FileExplorer() {
         rename(node.id, name);
       }
     },
-    [activeDialog, createDirectory, createFile, rename, showFeedback, state.currentDirId, state.nodes],
+    [
+      activeDialog,
+      createDirectory,
+      createFile,
+      rename,
+      showFeedback,
+      state.currentDirId,
+      state.nodes,
+    ],
   );
 
   const canRenameOrDelete =
@@ -131,10 +140,9 @@ export function FileExplorer() {
 
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800 md:px-6">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight md:text-xl">File System</h1>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 md:text-sm">
-            In-browser folders and text files (memory only)
-          </p>
+          <h1 className="text-lg font-semibold tracking-tight md:text-xl">
+            File System
+          </h1>
         </div>
         <button
           type="button"

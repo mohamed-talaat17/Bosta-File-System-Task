@@ -4,12 +4,15 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useReducer,
+  useState,
   type ReactNode,
 } from "react";
 import type { FileSystemAction } from "@/lib/fs/types";
 import { fileSystemReducer, getInitialFileSystemState } from "@/lib/fs/reducer";
+import { loadFileSystemState, saveFileSystemState } from "@/lib/fs/storage";
 
 type FileSystemContextValue = {
   state: ReturnType<typeof getInitialFileSystemState>;
@@ -20,6 +23,7 @@ type FileSystemContextValue = {
   createDirectory: (parentId: string, name: string) => void;
   rename: (id: string, name: string) => void;
   remove: (id: string) => void;
+  move: (id: string, newParentId: string) => void;
   setFileContent: (id: string, content: string) => void;
   toggleExpanded: (id: string) => void;
   expand: (id: string) => void;
@@ -33,6 +37,19 @@ export function FileSystemProvider({ children }: { children: ReactNode }) {
     undefined,
     getInitialFileSystemState,
   );
+  const [storageReady, setStorageReady] = useState(false);
+
+  useEffect(() => {
+    const saved = loadFileSystemState();
+    if (saved) dispatch({ type: "HYDRATE", state: saved });
+    const t = window.setTimeout(() => setStorageReady(true), 0);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (!storageReady) return;
+    saveFileSystemState(state);
+  }, [state, storageReady]);
 
   const navigate = useCallback((dirId: string) => {
     dispatch({ type: "NAVIGATE", dirId });
@@ -58,6 +75,10 @@ export function FileSystemProvider({ children }: { children: ReactNode }) {
     dispatch({ type: "DELETE", id });
   }, []);
 
+  const move = useCallback((id: string, newParentId: string) => {
+    dispatch({ type: "MOVE", id, newParentId });
+  }, []);
+
   const setFileContent = useCallback((id: string, content: string) => {
     dispatch({ type: "SET_FILE_CONTENT", id, content });
   }, []);
@@ -80,6 +101,7 @@ export function FileSystemProvider({ children }: { children: ReactNode }) {
       createDirectory,
       rename,
       remove,
+      move,
       setFileContent,
       toggleExpanded,
       expand,
@@ -92,6 +114,7 @@ export function FileSystemProvider({ children }: { children: ReactNode }) {
       createDirectory,
       rename,
       remove,
+      move,
       setFileContent,
       toggleExpanded,
       expand,
