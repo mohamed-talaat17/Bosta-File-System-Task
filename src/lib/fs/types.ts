@@ -32,4 +32,6 @@ export type FileSystemAction =
   | { type: "DELETE"; id: string }
   | { type: "SET_FILE_CONTENT"; id: string; content: string }
   | { type: "TOGGLE_EXPANDED"; id: string }
-  | { type: "EXPAND"; id: string };
+  | { type: "EXPAND"; id: string }
+  | { type: "MOVE"; id: string; newParentId: string }
+  | { type: "HYDRATE"; state: FileSystemState };

@@ -159,6 +159,31 @@ export function fileSystemReducer(
       };
     }
 
+    case "MOVE": {
+      const { id, newParentId } = action;
+      if (id === rootId) return state;
+      const node = state.nodes[id];
+      if (!node) return state;
+      const targetDir = state.nodes[newParentId];
+      if (!targetDir || targetDir.type !== "directory") return state;
+      if (node.parentId === newParentId) return state;
+      const subtree = new Set(collectDescendantIds(state.nodes, id));
+      if (subtree.has(newParentId)) return state;
+      const taken = siblingNames(state.nodes, newParentId, id);
+      if (taken.has(node.name.toLowerCase())) return state;
+      return {
+        ...state,
+        nodes: {
+          ...state.nodes,
+          [id]: { ...node, parentId: newParentId },
+        },
+        expandedIds: { ...state.expandedIds, [newParentId]: true },
+      };
+    }
+
+    case "HYDRATE":
+      return action.state;
+
     default:
       return state;
   }
