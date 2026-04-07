@@ -3,7 +3,7 @@
 A modern, in-browser file explorer built with Next.js.  
 Users can create folders and text files, rename items, delete entries, and edit file content through a clean UI.
 
-> Note: data is stored in application memory using React state. Refreshing the page resets the file system.
+> Note: data is stored in application memory using React state. Refreshing the page resets the file system .
 
 ## Tech Stack
 
