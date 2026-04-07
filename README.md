@@ -1,14 +1,33 @@
-# Bosta File System (Next.js)
+# Bosta File System
 
-In-browser file explorer: create folders, text files, rename, delete, and edit content. All data lives in React state (memory only — refreshing the page resets it).
+A modern, in-browser file explorer built with Next.js.  
+Users can create folders and text files, rename items, delete entries, and edit file content through a clean UI.
 
-## Stack
+> Note: data is stored in application memory using React state. Refreshing the page resets the file system .
 
-- **Next.js 16** (App Router) + **React 19** + **TypeScript**
-- **Tailwind CSS** for layout and theming (light/dark follows system preference)
-- **React Context API** + **`useReducer`** for global file-system state (no prop drilling)
+## Tech Stack
 
-## Run locally
+- **Next.js 16** (App Router)
+- **React 19** + **TypeScript**
+- **Tailwind CSS** (with system-based light/dark theming)
+- **React Context API** + **`useReducer`** for centralized file-system state
+
+## Features
+
+- File and folder creation
+- Rename and delete operations
+- In-app text editor for file content
+- Tree navigation with breadcrumbs and directory listing
+- Keyboard and screen-reader friendly semantics
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ (recommended)
+- npm
+
+### Local Development
 
 ```bash
 npm install
@@ -17,35 +36,36 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Production Build
+
 ```bash
 npm run build
 npm start
 ```
 
-## Deploy
+## Deployment
 
-### Vercel (recommended for Next.js)
+### Vercel (Recommended)
 
-1. Push this repository to GitHub/GitLab/Bitbucket.
-2. In [Vercel](https://vercel.com/new), import the repo.
-3. Leave defaults (framework: Next.js, build: `next build`, output handled automatically).
-4. Deploy — you get a production URL and preview deployments on every branch/PR.
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository in [Vercel](https://vercel.com/new).
+3. Keep default Next.js build settings.
+4. Deploy to get a production URL and automatic preview deployments per branch/PR.
 
 ### Netlify
 
-1. Push the repository to a Git host.
-2. In [Netlify](https://app.netlify.com/), add a new site from Git.
-3. Set **build command** to `npm run build` and follow Netlify’s [Next.js on Netlify](https://docs.netlify.com/frameworks/next-js/overview/) setup (their Next runtime/plugin picks up the App Router automatically in current Netlify flows).
+1. Push the repository to a Git provider.
+2. Create a new site from Git in [Netlify](https://app.netlify.com/).
+3. Use `npm run build` as the build command, and follow Netlify's [Next.js guide](https://docs.netlify.com/frameworks/next-js/overview/).
 
-## Accessibility & performance notes
+## Accessibility and Performance
 
-- Skip link to main content, semantic regions (`header`, `nav`, `main`/`section`), and a native `<dialog>` for name prompts.
-- Tree uses ARIA roles `tree` / `treeitem` with `aria-expanded` / `aria-selected` where appropriate.
-- Expensive lists are memoized (`useMemo` / `React.memo`) for tree nodes and directory rows.
+- Uses semantic layout elements (`header`, `nav`, `main`, `section`) and a skip-link pattern.
+- Uses accessible tree semantics (`tree`, `treeitem`, `aria-expanded`, `aria-selected`).
+- Optimizes expensive list rendering with memoization (`useMemo`, `React.memo`).
 
-## Project layout (high level)
+## Project Structure
 
-- `src/context/FileSystemContext.tsx` — provider and hooks
-- `src/lib/fs/*` — types, tree helpers, and reducer
-- `src/components/fs/*` — UI: explorer shell, tree, breadcrumbs, listing, editor, name dialog
-# Bosta-File-System-Task
+- `src/context/FileSystemContext.tsx` - context provider and hooks
+- `src/lib/fs/*` - types, tree helpers, and reducer
+- `src/components/fs/*` - explorer UI (tree, breadcrumbs, listing, editor, dialog)
